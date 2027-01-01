@@ -4378,7 +4378,7 @@ var JSHINT = (function() {
       if (!openingParsed) {
         advance("{");
       }
-      if (checkPunctuator(state.tokens.next, "}")) {
+      if (checkPunctuator(state.tokens.next, "}") && !(options && options.catchBinding)) {
         warning("W137", state.tokens.curr);
       }
       while (!checkPunctuator(state.tokens.next, "}")) {
@@ -4865,7 +4865,7 @@ var JSHINT = (function() {
       advance("(");
 
       if (checkPunctuators(state.tokens.next, ["[", "{"])) {
-        var tokens = destructuringPattern(context);
+        var tokens = destructuringPattern(context, { catchBinding: true });
         _.each(tokens, function(token) {
           if (token.id) {
             state.funct["(scope)"].addParam(token.id, token.token, "exception");
