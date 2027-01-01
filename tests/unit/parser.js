@@ -2748,6 +2748,21 @@ exports["empty destructuring"] = function (test) {
   test.done();
 };
 
+exports["empty object catch binding"] = function (test) {
+  var code = [
+    "try {} catch ({}) {}",
+    "try {} catch ({ x: {} }) {}",
+    "try {} catch ([]) {}"
+  ];
+
+  TestRun(test)
+    .addError(2, 20, "Empty destructuring: this is unnecessary and can be removed.")
+    .addError(3, 15, "Empty destructuring: this is unnecessary and can be removed.")
+    .test(code, { esversion: 6, unused: true });
+
+  test.done();
+};
+
 exports["array element assignment inside array"] = function (test) {
   var code = [
     "var a1 = {};",
